@@ -1,0 +1,10 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}

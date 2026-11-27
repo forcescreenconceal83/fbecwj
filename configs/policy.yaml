@@ -1,0 +1,62 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# configs/policy.yaml
+# Janus demo policy.
+# These rules are illustrative inputs for the policy engine, not a production baseline.
+
+default:
+  kem: "ML-KEM-768"
+  hybrid_peer: "X25519MLKEM768"
+  security_level: 3
+
+rules:
+  # 1. EU region demo rule
+  - name: "EU Strict Privacy"
+    match:
+      region: "EU"
+      risk_min: 3
+    config:
+      kem: "ML-KEM-1024"
+      sig: "ML-DSA-87"
+      security_level: 5
+
+  # 2. US region demo rule
+  - name: "US Balanced"
+    match:
+      region: "US"
+      risk_min: 2
+    config:
+      kem: "ML-KEM-768"
+      sig: "ML-DSA-65"
+      security_level: 3
+
+  # 3. APAC demo rule
+  - name: "APAC Lightweight"
+    match:
+      region: "APAC"
+    config:
+      kem: "ML-KEM-512"
+      sig: null
+      security_level: 1
+
+  # 4. IoT demo rule
+  - name: "IoT Night Mode"
+    match:
+      device_type: "iot"
+      time_from: "22:00"
+      time_to: "06:00"
+    config:
+      kem: "ML-KEM-512"
+      sig: null
+      security_level: 1
+
+  # 5. Server demo rule
+  - name: "Server Business Hours"
+    match:
+      device_type: "server"
+      time_from: "09:00"
+      time_to: "17:00"
+      risk_min: 4
+    config:
+      kem: "ML-KEM-1024"
+      sig: "ML-DSA-87"
+      security_level: 5
